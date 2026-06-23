@@ -1,0 +1,51 @@
+{
+  "workload": {
+    "n_requests": 4000,
+    "n_tenants": 12,
+    "prefix_len": 800,
+    "suffix_min": 40,
+    "suffix_max": 160,
+    "zipf_a": 1.25,
+    "arrival_rate": 90.0,
+    "seed": 7
+  },
+  "sim": {
+    "n_replicas": 4,
+    "capacity_tokens": 4000,
+    "prefill_tokens_per_s": 10000.0
+  },
+  "results": [
+    {
+      "policy": "round_robin",
+      "mean_ttft_ms": 182.93662050579144,
+      "p99_ttft_ms": 631.103225191652,
+      "prefill_tokens": 1574980,
+      "cache_hit_rate": 0.5626439301565421,
+      "load_imbalance": 1.0344182148344752
+    },
+    {
+      "policy": "least_loaded",
+      "mean_ttft_ms": 87.60296411330096,
+      "p99_ttft_ms": 281.37298062822146,
+      "prefill_tokens": 1576552,
+      "cache_hit_rate": 0.5622074016026596,
+      "load_imbalance": 1.0521188010290807
+    },
+    {
+      "policy": "affinity",
+      "mean_ttft_ms": 17.68707518743989,
+      "p99_ttft_ms": 100.04718242856737,
+      "prefill_tokens": 513810,
+      "cache_hit_rate": 0.8573201423216377,
+      "load_imbalance": 1.3115587473968977
+    },
+    {
+      "policy": "affinity_balanced",
+      "mean_ttft_ms": 17.595866813635876,
+      "p99_ttft_ms": 94.8,
+      "prefill_tokens": 599590,
+      "cache_hit_rate": 0.8334999010035437,
+      "load_imbalance": 1.4615387181240511
+    }
+  ]
+}
